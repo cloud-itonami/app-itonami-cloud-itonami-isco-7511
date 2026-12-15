@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7511
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.butchershopschedulingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7511")
+  (:iri-base "https://itonami.cloud/ns/butcher-shop-scheduling-coordination#")
+
+  (class :butcher-shop-scheduling-coordination/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:butcher-shop-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :butcher-shop-scheduling-coordination/entityId)
+    (:required [:butcher-shop-scheduling-coordination/entityId :butcher-shop-scheduling-coordination/givenName :butcher-shop-scheduling-coordination/familyName :butcher-shop-scheduling-coordination/iscoCode :butcher-shop-scheduling-coordination/certificationLevel :butcher-shop-scheduling-coordination/hireDate :butcher-shop-scheduling-coordination/isActive])
+    (:invariant "Every governor decision must be recorded before any shift confirmation or batch release.")
+    (:meaning "governor"))
+
+  (class :butcher-shop-scheduling-coordination/WorkShift
+    (:extends [:kotoba/Resource])
+    (:implements [:butcher-shop-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :butcher-shop-scheduling-coordination/entityId)
+    (:required [:butcher-shop-scheduling-coordination/entityId :butcher-shop-scheduling-coordination/shiftDate :butcher-shop-scheduling-coordination/startHour :butcher-shop-scheduling-coordination/endHour :butcher-shop-scheduling-coordination/stationAssignment :butcher-shop-scheduling-coordination/isConfirmed])
+    (:invariant "Advisor recommendations must be produced before the governor stage in the actor pipeline.")
+    (:meaning "advisor"))
+
+  (class :butcher-shop-scheduling-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:butcher-shop-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :butcher-shop-scheduling-coordination/entityId)
+    (:required [:butcher-shop-scheduling-coordination/entityId :butcher-shop-scheduling-coordination/materialCategory :butcher-shop-scheduling-coordination/quantityKg :butcher-shop-scheduling-coordination/supplierName :butcher-shop-scheduling-coordination/orderDate :butcher-shop-scheduling-coordination/expectedDelivery :butcher-shop-scheduling-coordination/isFulfilled])
+    (:invariant "The actor pipeline must follow the sequence intake -> advise -> govern -> decide -> commit with optional request-approval and hold branches.")
+    (:meaning "actor"))
+
+  (class :butcher-shop-scheduling-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:butcher-shop-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :butcher-shop-scheduling-coordination/entityId)
+    (:required [:butcher-shop-scheduling-coordination/entityId :butcher-shop-scheduling-coordination/pipelineStage :butcher-shop-scheduling-coordination/decisionOutcome :butcher-shop-scheduling-coordination/rationale :butcher-shop-scheduling-coordination/decidedAt :butcher-shop-scheduling-coordination/requiresHumanApproval])
+    (:invariant "No production batch may be released unless all associated food safety checks are compliant.")
+    (:meaning "invariant"))
+
+  (class :butcher-shop-scheduling-coordination/FoodSafetyCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:butcher-shop-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :butcher-shop-scheduling-coordination/entityId)
+    (:required [:butcher-shop-scheduling-coordination/entityId :butcher-shop-scheduling-coordination/checkType :butcher-shop-scheduling-coordination/measuredValue :butcher-shop-scheduling-coordination/thresholdValue :butcher-shop-scheduling-coordination/isCompliant :butcher-shop-scheduling-coordination/checkedAt])
+    (:invariant "A production batch cannot start until its required supply orders are fulfilled.")
+    (:meaning "invariant"))
+
+  (class :butcher-shop-scheduling-coordination/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:butcher-shop-scheduling-coordination/DomainGovernedArtifact])
+    (:primary-key :butcher-shop-scheduling-coordination/entityId)
+    (:required [:butcher-shop-scheduling-coordination/entityId :butcher-shop-scheduling-coordination/batchCode :butcher-shop-scheduling-coordination/productType :butcher-shop-scheduling-coordination/outputWeightKg :butcher-shop-scheduling-coordination/startedAt :butcher-shop-scheduling-coordination/completedAt :butcher-shop-scheduling-coordination/isReleased])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A batch of processed food products tracked from raw material to finished goods."))
+
+  (relation :butcher-shop-scheduling-coordination/assignedToShift
+    (:from :butcher-shop-scheduling-coordination/CrewMember)
+    (:to :butcher-shop-scheduling-coordination/WorkShift)
+    (:foreign-key :butcher-shop-scheduling-coordination/entityId))
+
+  (relation :butcher-shop-scheduling-coordination/governedDecision
+    (:from :butcher-shop-scheduling-coordination/WorkShift)
+    (:to :butcher-shop-scheduling-coordination/GovernorDecision)
+    (:foreign-key :butcher-shop-scheduling-coordination/entityId))
+
+  (relation :butcher-shop-scheduling-coordination/suppliesBatch
+    (:from :butcher-shop-scheduling-coordination/SupplyOrder)
+    (:to :butcher-shop-scheduling-coordination/ProductionBatch)
+    (:foreign-key :butcher-shop-scheduling-coordination/entityId))
+
+  (relation :butcher-shop-scheduling-coordination/inspectedBatch
+    (:from :butcher-shop-scheduling-coordination/FoodSafetyCheck)
+    (:to :butcher-shop-scheduling-coordination/ProductionBatch)
+    (:foreign-key :butcher-shop-scheduling-coordination/entityId))
+
+  (relation :butcher-shop-scheduling-coordination/performedByCrew
+    (:from :butcher-shop-scheduling-coordination/ProductionBatch)
+    (:to :butcher-shop-scheduling-coordination/CrewMember)
+    (:foreign-key :butcher-shop-scheduling-coordination/entityId))
+
+  (action :butcher-shop-scheduling-coordination/confirm-work-shift
+    (:target :butcher-shop-scheduling-coordination/WorkShift)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a work shift as confirmed after governor approval."))
+
+  (action :butcher-shop-scheduling-coordination/fulfill-supply-order
+    (:target :butcher-shop-scheduling-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records that a supply order has been fully received and logged."))
+
+  (action :butcher-shop-scheduling-coordination/release-production-batch
+    (:target :butcher-shop-scheduling-coordination/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Releases a completed batch for distribution after safety checks pass."))
+
+  (action :butcher-shop-scheduling-coordination/escalate-governor-decision
+    (:target :butcher-shop-scheduling-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a governor decision for human-in-the-loop approval."))
+
+  (action :butcher-shop-scheduling-coordination/record-food-safety-check
+    (:target :butcher-shop-scheduling-coordination/FoodSafetyCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new food-safety inspection result against a production batch."))
+
+)
