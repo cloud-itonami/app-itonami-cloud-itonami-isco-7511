@@ -1,22 +1,16 @@
-export {
-  confirmWorkShift,
-  escalateGovernorDecision,
-  fulfillSupplyOrder,
-  recordFoodSafetyCheck,
-  releaseProductionBatch,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CrewMember,
-  FoodSafetyCheck,
-  GovernorDecision,
-  ProductionBatch,
-  SupplyOrder,
-  WorkShift,
+  RepositoryAnchor,
+  Isco7511ConceptNode,
+  Isco7511CrosswalkEdge,
+  Isco7511Receipt,
+  Isco7511SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
