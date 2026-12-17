@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isco7511ConceptNode } from './Isco7511ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FoodSafetyCheck {
+export namespace Isco7511CrosswalkEdge {
   export type PropertyKeys =
-    | 'checkedAt'
-    | 'checkType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'measuredValue'
-    | 'thresholdValue'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly productionBatches: ProductionBatch.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7511ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checkType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace FoodSafetyCheck {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace FoodSafetyCheck {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThresholdValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly thresholdValue: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace FoodSafetyCheck {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FoodSafetyCheck, FoodSafetyCheck.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7511CrosswalkEdge, Isco7511CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyCheck.Props = keyof FoodSafetyCheck.Props,
-  > = $Osdk.Instance<FoodSafetyCheck, OPTIONS, K>;
+    K extends keyof Isco7511CrosswalkEdge.Props = keyof Isco7511CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7511CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyCheck.Props = keyof FoodSafetyCheck.Props,
+    K extends keyof Isco7511CrosswalkEdge.Props = keyof Isco7511CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FoodSafetyCheck extends $ObjectTypeDefinition {
+export interface Isco7511CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FoodSafetyCheck';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7511CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FoodSafetyCheck.ObjectSet;
-    props: FoodSafetyCheck.Props;
-    linksType: FoodSafetyCheck.Links;
-    strictProps: FoodSafetyCheck.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FoodSafetyCheck';
-    description: 'A recorded inspection or compliance check against food-safety standards.';
-    displayName: 'Food Safety Check';
+    objectSet: Isco7511CrosswalkEdge.ObjectSet;
+    props: Isco7511CrosswalkEdge.Props;
+    linksType: Isco7511CrosswalkEdge.Links;
+    strictProps: Isco7511CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7511CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7511 concepts to external registries.';
+    displayName: 'ISCO-7511 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface FoodSafetyCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productionBatches: $ObjectMetadata.Link<ProductionBatch, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7511ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckType'
+       *   display name: 'ConceptNodeId'
        */
-      checkType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface FoodSafetyCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface FoodSafetyCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'MappingRelation'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThresholdValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      thresholdValue: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface FoodSafetyCheck extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FoodSafetyCheck';
+    rid: 'ri.Isco7511CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FoodSafetyCheck = {
+export const Isco7511CrosswalkEdge = {
   type: 'object',
-  apiName: 'FoodSafetyCheck',
+  apiName: 'Isco7511CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FoodSafetyCheck',
+    rid: 'ri.Isco7511CrosswalkEdge',
   },
-} satisfies FoodSafetyCheck & { internalDoNotUseMetadata: { rid: string } } as FoodSafetyCheck;
+} satisfies Isco7511CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7511CrosswalkEdge;
